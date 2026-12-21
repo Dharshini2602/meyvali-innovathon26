@@ -10,6 +10,7 @@ import {
 import { CameraView, useCameraPermissions } from 'expo-camera';
 import * as Speech from 'expo-speech';
 import * as Haptics from 'expo-haptics';
+import RoutesScreen from './RoutesScreen';
 
 const API_URL =
   Platform.OS === 'web'
@@ -46,7 +47,12 @@ export default function App() {
   const [loading, setLoading] = useState(false);
   const [language, setLanguage] = useState('both'); // 'both', 'en', or 'ta'
   const [noisyMode, setNoisyMode] = useState(false);
+  const [screen, setScreen] = useState('scanner'); // 'scanner' or 'routes'
   const cameraRef = useRef(null);
+
+  if (screen === 'routes') {
+    return <RoutesScreen onBack={() => setScreen('scanner')} />;
+  }
 
   if (!permission) {
     return <View style={styles.container} />;
@@ -208,7 +214,6 @@ export default function App() {
         <View style={styles.row}>
           <TouchableOpacity style={styles.smallBtn} onPress={cycleLanguage}>
             <Text style={styles.smallBtnText}>
-              Lang:{' '}
               {language === 'both'
                 ? 'EN + தமிழ்'
                 : language === 'ta'
@@ -222,8 +227,15 @@ export default function App() {
             onPress={() => setNoisyMode(!noisyMode)}
           >
             <Text style={styles.smallBtnText}>
-              Noisy Mode: {noisyMode ? 'ON' : 'OFF'}
+              Noisy: {noisyMode ? 'ON' : 'OFF'}
             </Text>
+          </TouchableOpacity>
+
+          <TouchableOpacity
+            style={styles.smallBtn}
+            onPress={() => setScreen('routes')}
+          >
+            <Text style={styles.smallBtnText}>Routes</Text>
           </TouchableOpacity>
         </View>
       </View>
@@ -286,7 +298,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     justifyContent: 'space-between',
     width: '100%',
-    gap: 10,
+    gap: 8,
   },
   smallBtn: {
     flex: 1,
@@ -297,5 +309,5 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   activeBtn: { backgroundColor: '#FFD60033' },
-  smallBtnText: { color: '#FFD600', fontSize: 14, fontWeight: 'bold' },
+  smallBtnText: { color: '#FFD600', fontSize: 13, fontWeight: 'bold' },
 });

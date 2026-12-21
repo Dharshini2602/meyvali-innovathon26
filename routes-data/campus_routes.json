@@ -1,0 +1,39 @@
+{
+  "routes": [
+    {
+      "id": "main-gate-to-auditorium",
+      "from": "Main Gate",
+      "to": "Auditorium",
+      "accessible": {
+        "distance_m": 180,
+        "steps": [
+          "Walk straight 60 meters along the smooth ramp path.",
+          "Turn right at the tactile paving near the library.",
+          "Continue 90 meters past the elevator lobby.",
+          "Auditorium entrance is on your left with a step-free ramp."
+        ],
+        "steps_ta": [
+          "சாய்வுப் பாதையில் நேராக 60 மீட்டர் நடக்கவும்.",
+          "நூலகம் அருகே வலது பக்கம் திரும்பவும்.",
+          "லிப்ட் பகுதியைத் தாண்டி 90 மீட்டர் செல்லவும்.",
+          "ஆடிட்டோரியம் நுழைவாயில் உங்கள் இடது பக்கம் உள்ளது."
+        ],
+        "hazards": ["No stairs", "Shaded path", "Tactile tiles available"]
+      },
+      "shortest": {
+        "distance_m": 120,
+        "steps": [
+          "Walk straight 50 meters to the central stairs.",
+          "Climb 18 steps to the upper courtyard.",
+          "Turn left and walk 70 meters to the Auditorium."
+        ],
+        "steps_ta": [
+          "மையப் படிக்கட்டுகள் வரை நேராக 50 மீட்டர் நடக்கவும்.",
+          "18 படிகள் ஏறி மேல் முற்றத்திற்குச் செல்லவும்.",
+          "இடது பக்கம் திரும்பி 70 மீட்டர் நடக்கவும்."
+        ],
+        "hazards": ["18 stairs", "Uneven paving near courtyard"]
+      }
+    }
+  ]
+}
