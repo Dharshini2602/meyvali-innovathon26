@@ -1,0 +1,4 @@
+﻿.venv/
+ai-backend/venv/
+ai-backend/*.pt
+__pycache__/
